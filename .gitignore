@@ -1,0 +1,31 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & bytecode
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Runtime SQLite chat history & generated vector indexes (rebuilt via README commands)
+data/chat_history.db
+data/*.db-journal
+data/*.db-wal
+data/chroma_db/
+data/quran_index/
+
+# Oversized PDF (> 100 MB GitHub file size limit)
+knowledge/atheism_and_skepticism/the_atheist_bible_fabian_suchanek.pdf
+
+# Local agent skills & IDE / OS files
+.agents/
+skills-lock.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="description" content="نور العلم: المساعد الإسلامي الذكي للأسئلة الشرعية والرد المنهجي على الشبهات وبحث القرآن الكريم والمصادر الموثوقة.">
+  <title>نور العلم | Noor Al-Ilm</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#0037B0',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1D4ED8',
+            'light-on-primary-container': '#CAD3FF',
+            'light-secondary': '#006398',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#5BB8FE',
+            'light-on-secondary-container': '#00476E',
+            'light-tertiary': '#004E47',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#00685F',
+            'light-on-tertiary-container': '#7BE7D9',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F8F9FF',
+            'light-on-background': '#0B1C30',
+            'light-surface': '#F8F9FF',
+            'light-surface-dim': '#CBDBF5',
+            'light-surface-bright': '#F8F9FF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#EFF4FF',
+            'light-surface-container': '#E5EEFF',
+            'light-surface-container-high': '#DCE9FF',
+            'light-surface-container-highest': '#D3E4FE',
+            'light-on-surface': '#0B1C30',
+            'light-surface-variant': '#E0E1F4',
+            'light-on-surface-variant': '#434655',
+            'light-outline': '#747686',
+            'light-outline-variant': '#C4C5D7',
+            'light-inverse-surface': '#213145',
+            'light-inverse-on-surface': '#EAF1FF',
+            'light-inverse-primary': '#B7C4FF',
+            'dark-primary': '#B7C4FF',
+            'dark-on-primary': '#002682',
+            'dark-primary-container': '#1D4ED8',
+            'dark-on-primary-container': '#CAD3FF',
+            'dark-secondary': '#93CCFF',
+            'dark-on-secondary': '#003351',
+            'dark-secondary-container': '#3198DC',
+            'dark-on-secondary-container': '#001221',
+            'dark-tertiary': '#6BD8CB',
+            'dark-on-tertiary': '#003732',
+            'dark-tertiary-container': '#00685F',
+            'dark-on-tertiary-container': '#7BE7D9',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#031427',
+            'dark-on-background': '#D3E4FE',
+            'dark-surface': '#031427',
+            'dark-surface-dim': '#031427',
+            'dark-surface-bright': '#2A3A4F',
+            'dark-surface-container-lowest': '#000F21',
+            'dark-surface-container-low': '#0B1C30',
+            'dark-surface-container': '#102034',
+            'dark-surface-container-high': '#1B2B3F',
+            'dark-surface-container-highest': '#26364A',
+            'dark-on-surface': '#D3E4FE',
+            'dark-surface-variant': '#434655',
+            'dark-on-surface-variant': '#C4C5D7',
+            'dark-outline': '#8E90A0',
+            'dark-outline-variant': '#434655',
+            'dark-inverse-surface': '#D3E4FE',
+            'dark-inverse-on-surface': '#213145',
+            'dark-inverse-primary': '#2151DA',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '18px',
+            'lg': '24px',
+            'xl': '32px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Cairo"', '"Instrument Sans"', 'sans-serif'],
+            'headline': ['"Cairo"', '"Instrument Sans"', 'sans-serif'],
+            'title': ['"Cairo"', '"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', '"Cairo"', 'sans-serif'],
+            'label': ['"Cairo"', '"Instrument Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
+            'title-md': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '180ms',
+            'surface-enter': '420ms',
+            'chat-dock-3d': '650ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+            'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+            'chat-dock-3d': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="/static/styles.css?v=3">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface overflow-x-hidden selection:bg-light-primary dark:selection:bg-dark-primary selection:text-light-on-primary dark:selection:text-dark-on-primary">
+
+  <!-- Root Layout Container -->
+  <div id="app-root" data-view="idle" class="relative min-h-dvh w-full flex flex-col">
+
+    <!-- Atmospheric + Interactive Three.js 3D Islamic Geometric Background Layer -->
+    <div id="bg-layer" aria-hidden="true" class="fixed inset-0 z-0 overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-light-surface via-light-surface-container-low to-light-surface-container dark:from-dark-surface dark:via-dark-surface-container-low dark:to-dark-surface-container opacity-90"></div>
+
+      <!-- Soft Luminous Atmosphere Orbs -->
+      <div class="aurora-orb-a pointer-events-none absolute -top-24 start-1/4 w-[420px] h-[420px] rounded-full bg-light-secondary-container/20 dark:bg-dark-primary-container/20 blur-3xl"></div>
+      <div class="aurora-orb-b pointer-events-none absolute -bottom-24 end-1/4 w-[460px] h-[460px] rounded-full bg-light-primary/10 dark:bg-dark-secondary/15 blur-3xl"></div>
+
+      <!-- Real-Time Three.js WebGL 3D Islamic Geometry Canvas -->
+      <canvas id="scene3d-canvas" class="scene3d-canvas absolute inset-0 w-full h-full block"></canvas>
+
+      <!-- Soft Center Reading Veil: keeps text corridor 100% crisp while framing 3D sculptures in outer margins -->
+      <div id="reading-veil" class="reading-veil pointer-events-none absolute inset-0"></div>
+
+      <!-- Interactive Star Ripple Overlay -->
+      <div id="bg-ripple-layer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+    </div>
+
+    <!-- Single-Line Top Navigation Bar -->
+    <header id="top-header" class="sticky top-0 z-30 w-full transition-colors duration-state-change ease-state-change">
+      <div class="w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <!-- Brand Wordmark -->
+        <a href="/" id="brand-link" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-md">
+          <div class="w-10 h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
+              <rect x="5" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.8" transform="rotate(45 12 12)"></rect>
+              <circle cx="12" cy="12" r="2.2" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span id="brand-name" class="font-headline text-headline-md leading-tight text-light-on-surface dark:text-dark-on-surface">نور العلم</span>
+            <span id="brand-sub" class="hidden sm:block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">المساعد الإسلامي الذكي</span>
+          </div>
+        </a>
+
+        <!-- Utility Controls -->
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+          <button id="btn-history" type="button" aria-label="المحادثات السابقة" aria-controls="history-sidebar" aria-expanded="false" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-low/90 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">history</span>
+            <span id="history-btn-label" class="hidden md:inline font-label text-label-lg">المحادثات</span>
+          </button>
+
+          <button id="btn-reset" hidden type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-low/90 backdrop-blur-md text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant shadow-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">add_comment</span>
+            <span id="reset-label" class="hidden sm:inline font-label text-label-lg">سؤال جديد</span>
+          </button>
+
+          <button id="btn-theme" type="button" aria-label="تبديل الوضع الليلي" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-low/90 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">dark_mode</span>
+            <span id="theme-label" class="hidden sm:inline font-label text-label-lg">الوضع الليلي</span>
+          </button>
+
+          <button id="btn-lang" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-low/90 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">translate</span>
+            <span id="lang-label" class="font-label text-label-lg">English</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Backdrop for History Sidebar -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-on-surface/25 dark:bg-black/50 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- Floating 3D Previous Chats Sidebar (Persisted Real User History Only) -->
+    <aside id="history-sidebar" aria-label="المحادثات السابقة" class="hidden lg:flex fixed top-20 bottom-5 start-4 w-64 z-50 flex-col gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-3d-card">
+      <div class="flex items-center justify-between gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">forum</span>
+          <h2 id="history-title" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">المحادثات السابقة</h2>
+        </div>
+        <button id="btn-close-history" type="button" aria-label="إغلاق القائمة" class="inline-flex lg:hidden items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <button id="btn-new-chat-side" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container dark:hover:bg-dark-primary-container active:scale-95 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined" aria-hidden="true">add</span>
+        <span id="new-chat-side-label">محادثة جديدة</span>
+      </button>
+
+      <nav id="history-list" aria-label="قائمة المحادثات" class="flex-1 overflow-y-auto flex flex-col gap-gutter-xs pe-1"></nav>
+    </aside>
+
+    <!-- Main Interactive Workspace -->
+    <main id="main-stage" class="relative z-10 flex-1 w-full px-gutter-md sm:px-gutter-lg lg:ps-[288px] lg:pe-6 flex flex-col items-center">
+
+      <!-- Centered Welcome Heading (Idle View Only) -->
+      <section id="idle-intro" class="w-full max-w-3xl text-center flex flex-col items-center gap-gutter-sm mb-gutter-lg">
+        <h1 id="hero-title" class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+          اطرح سؤالك الشرعي أو الفكري بوضوح
+        </h1>
+        <p id="hero-subtitle" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xl text-pretty">
+          إجابات موثقة من القرآن الكريم، القاعدة المعرفية، والمصادر العلمية المعتبرة.
+        </p>
+      </section>
+
+      <!-- Real Multi-Turn Conversation Stream -->
+      <section id="chat-stream" hidden aria-live="polite" aria-label="سجل المحادثة" class="w-full max-w-3xl flex flex-col gap-gutter-lg pt-gutter-sm pb-36"></section>
+
+      <!-- Floating / Docked 3D Chat Composer -->
+      <div id="chat-dock" data-state="center" class="chat-dock-wrapper w-full max-w-3xl z-20">
+        <form id="chat-form" class="w-full flex flex-col gap-gutter-sm" novalidate>
+          <!-- Real Attached Documents Preview Strip -->
+          <div id="attachment-strip" hidden class="flex flex-wrap items-center gap-gutter-xs px-gutter-sm"></div>
+
+          <!-- Input Bar -->
+          <div class="chat-bar-surface w-full flex items-end gap-gutter-sm px-gutter-md sm:px-gutter-lg py-3 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-3d-bar focus-within:ring-2 focus-within:ring-light-primary dark:focus-within:ring-dark-primary transition-shadow duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary shrink-0 mb-2" aria-hidden="true">auto_awesome</span>
+
+            <textarea
+              id="chat-input"
+              rows="1"
+              maxlength="4000"
+              aria-label="اكتب سؤالك هنا"
+              placeholder="اسأل في العقيدة، الفقه، القرآن الكريم، أو أرفق مستنداً لتبسيطه ومناقشته..."
+              class="chat-textarea w-full bg-transparent border-0 p-0 py-1.5 text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-lg focus:ring-0 focus:outline-none resize-none"
+            ></textarea>
+
+            <input id="file-input" type="file" accept=".pdf,.txt,.md,.docx,.csv,.json,image/*" multiple class="hidden">
+
+            <button id="btn-attach" type="button" aria-label="إرفاق ملف نصي أو PDF" title="إرفاق ملف نصي أو PDF" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-primary dark:hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary active:scale-95 transition-transform duration-state-change ease-state-change">
+              <span class="material-symbols-outlined" aria-hidden="true">attach_file</span>
+            </button>
+
+            <button id="btn-send" type="submit" aria-label="إرسال السؤال" class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-md hover:bg-light-primary-container dark:hover:bg-dark-primary-container disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary active:scale-95 transition-transform duration-state-change ease-state-change">
+              <span id="send-icon" class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Validation / Connection Feedback Banner -->
+        <p id="form-feedback" role="status" aria-live="polite" hidden class="text-center font-label text-label-sm mt-gutter-sm px-gutter-md"></p>
+
+        <!-- Idle Helper Hint -->
+        <p id="helper-hint" class="text-center font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-md">
+          يدعم البحث الدلالي في القرآن الكريم، مكتبة الكتب المعرفية، والمرفقات النصية (PDF و DOCX و TXT).
+        </p>
+      </div>
+
+    </main>
+  </div>
+
+  <script type="module" src="/static/scene3d.js?v=3"></script>
+  <script type="module" src="/static/app.js?v=3"></script>
+</body>
+</html>

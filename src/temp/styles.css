@@ -1,0 +1,448 @@
+/* Noor Al-Ilm — Custom Layout, 3D Transitions, Prose & Accessibility Styles */
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Crisp 2-font system: Cairo for Arabic RTL, Instrument Sans + Cairo for English LTR */
+html[dir="rtl"] body,
+html[dir="rtl"] .font-body {
+  font-family: "Cairo", "Instrument Sans", sans-serif;
+}
+
+html[dir="ltr"] body,
+html[dir="ltr"] .font-body {
+  font-family: "Instrument Sans", "Cairo", sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Never put perspective/transform/filter on an ancestor of the fixed layers
+   (#bg-layer, sidebar, chat dock): it turns them into page-height boxes and
+   stretches the WebGL canvas on long conversations. */
+html,
+body {
+  overflow-x: clip;
+}
+
+#bg-layer {
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+  contain: strict;
+}
+
+.scene3d-canvas {
+  opacity: 0.72;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#app-root[data-view="chat"] .scene3d-canvas {
+  opacity: 0.28;
+}
+
+/* Soft center clearing so 3D geometry never competes with headlines, helper text, or chat messages */
+.reading-veil {
+  background:
+    linear-gradient(to bottom, rgba(248, 249, 255, 0.92) 0%, rgba(248, 249, 255, 0) 15%),
+    radial-gradient(ellipse 46% 64% at 50% 50%, rgba(248, 249, 255, 0.95) 0%, rgba(248, 249, 255, 0.88) 46%, rgba(248, 249, 255, 0.35) 74%, rgba(248, 249, 255, 0) 100%);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark .reading-veil {
+  background:
+    linear-gradient(to bottom, rgba(3, 20, 39, 0.92) 0%, rgba(3, 20, 39, 0) 15%),
+    radial-gradient(ellipse 46% 64% at 50% 50%, rgba(3, 20, 39, 0.95) 0%, rgba(3, 20, 39, 0.88) 46%, rgba(3, 20, 39, 0.35) 74%, rgba(3, 20, 39, 0) 100%);
+}
+
+#app-root[data-view="chat"] .reading-veil {
+  background:
+    linear-gradient(to bottom, rgba(248, 249, 255, 0.95) 0%, rgba(248, 249, 255, 0) 14%),
+    radial-gradient(ellipse 58% 82% at 50% 50%, rgba(248, 249, 255, 0.96) 0%, rgba(248, 249, 255, 0.9) 56%, rgba(248, 249, 255, 0.4) 80%, rgba(248, 249, 255, 0) 100%);
+}
+
+html.dark #app-root[data-view="chat"] .reading-veil {
+  background:
+    linear-gradient(to bottom, rgba(3, 20, 39, 0.95) 0%, rgba(3, 20, 39, 0) 14%),
+    radial-gradient(ellipse 58% 82% at 50% 50%, rgba(3, 20, 39, 0.96) 0%, rgba(3, 20, 39, 0.9) 56%, rgba(3, 20, 39, 0.4) 80%, rgba(3, 20, 39, 0) 100%);
+}
+
+@media (min-width: 1024px) {
+  html[dir="rtl"] #app-root:not(.sidebar-collapsed) .reading-veil {
+    background:
+      linear-gradient(to bottom, rgba(248, 249, 255, 0.92) 0%, rgba(248, 249, 255, 0) 15%),
+      radial-gradient(ellipse 46% 66% at 42% 50%, rgba(248, 249, 255, 0.96) 0%, rgba(248, 249, 255, 0.88) 48%, rgba(248, 249, 255, 0.32) 76%, rgba(248, 249, 255, 0) 100%);
+  }
+
+  html.dark[dir="rtl"] #app-root:not(.sidebar-collapsed) .reading-veil {
+    background:
+      linear-gradient(to bottom, rgba(3, 20, 39, 0.92) 0%, rgba(3, 20, 39, 0) 15%),
+      radial-gradient(ellipse 46% 66% at 42% 50%, rgba(3, 20, 39, 0.96) 0%, rgba(3, 20, 39, 0.88) 48%, rgba(3, 20, 39, 0.32) 76%, rgba(3, 20, 39, 0) 100%);
+  }
+
+  html[dir="ltr"] #app-root:not(.sidebar-collapsed) .reading-veil {
+    background:
+      linear-gradient(to bottom, rgba(248, 249, 255, 0.92) 0%, rgba(248, 249, 255, 0) 15%),
+      radial-gradient(ellipse 46% 66% at 58% 50%, rgba(248, 249, 255, 0.96) 0%, rgba(248, 249, 255, 0.88) 48%, rgba(248, 249, 255, 0.32) 76%, rgba(248, 249, 255, 0) 100%);
+  }
+
+  html.dark[dir="ltr"] #app-root:not(.sidebar-collapsed) .reading-veil {
+    background:
+      linear-gradient(to bottom, rgba(3, 20, 39, 0.92) 0%, rgba(3, 20, 39, 0) 15%),
+      radial-gradient(ellipse 46% 66% at 58% 50%, rgba(3, 20, 39, 0.96) 0%, rgba(3, 20, 39, 0.88) 48%, rgba(3, 20, 39, 0.32) 76%, rgba(3, 20, 39, 0) 100%);
+  }
+}
+
+/* Header scrolled surface separation */
+#top-header.is-scrolled {
+  background-color: rgba(248, 249, 255, 0.84);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(196, 197, 215, 0.55);
+}
+
+html.dark #top-header.is-scrolled {
+  background-color: rgba(3, 20, 39, 0.84);
+  border-bottom: 1px solid rgba(67, 70, 85, 0.65);
+}
+
+/* Main stage idle vs chat positioning */
+#app-root[data-view="idle"] #main-stage {
+  justify-content: center;
+  padding-bottom: 64px;
+}
+
+#app-root[data-view="chat"] #main-stage {
+  justify-content: flex-start;
+}
+
+#app-root[data-view="chat"] #idle-intro {
+  display: none;
+}
+
+/* Docked Chat Bar fixed cleanly to viewport bottom during active chat */
+.chat-dock-wrapper {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.chat-dock-wrapper[data-state="docked"] {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: min(48rem, calc(100% - 32px));
+  z-index: 30;
+}
+
+/* Align docked bar center with sidebar offset on desktop lg+ */
+@media (min-width: 1024px) {
+  html[dir="rtl"] .chat-dock-wrapper[data-state="docked"] {
+    left: calc(50% - 132px);
+    width: min(48rem, calc(100% - 320px));
+  }
+
+  html[dir="ltr"] .chat-dock-wrapper[data-state="docked"] {
+    left: calc(50% + 132px);
+    width: min(48rem, calc(100% - 320px));
+  }
+
+  /* When sidebar is collapsed on desktop */
+  #app-root.sidebar-collapsed #main-stage {
+    padding-inline-start: 24px !important;
+  }
+
+  #app-root.sidebar-collapsed .chat-dock-wrapper[data-state="docked"] {
+    left: 50%;
+    width: min(48rem, calc(100% - 48px));
+  }
+}
+
+@keyframes dockTiltIn {
+  0% {
+    opacity: 0.72;
+    transform: perspective(1100px) translate3d(-50%, -44px, 48px) rotateX(14deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) translate3d(-50%, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+.chat-dock-wrapper.is-animating-down {
+  animation: dockTiltIn 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Auto-growing textarea */
+.chat-textarea {
+  min-height: 32px;
+  max-height: 168px;
+  line-height: 1.65;
+  overflow-y: hidden;
+}
+
+/* 3D Elevated Shadows */
+.shadow-3d-bar {
+  box-shadow:
+    0 24px 48px -12px rgba(0, 55, 176, 0.14),
+    0 8px 20px -6px rgba(0, 99, 152, 0.08),
+    0 0 0 1px rgba(196, 197, 215, 0.65);
+}
+
+.shadow-3d-card {
+  box-shadow:
+    0 18px 36px -14px rgba(0, 55, 176, 0.11),
+    0 4px 12px -4px rgba(11, 28, 48, 0.05);
+}
+
+html.dark .shadow-3d-bar {
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.55),
+    0 8px 20px -6px rgba(29, 78, 216, 0.25),
+    0 0 0 1px rgba(67, 70, 85, 0.85);
+}
+
+html.dark .shadow-3d-card {
+  box-shadow:
+    0 18px 36px -14px rgba(0, 0, 0, 0.52),
+    0 4px 12px -4px rgba(29, 78, 216, 0.18);
+}
+
+/* Subtle Atmosphere Motion */
+@keyframes auroraDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(44px, -28px, 0) scale(1.1);
+    opacity: 0.62;
+  }
+}
+
+@keyframes auroraDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(-40px, 32px, 0) scale(1.12);
+    opacity: 0.54;
+  }
+}
+
+.aurora-orb-a {
+  animation: auroraDriftA 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.aurora-orb-b {
+  animation: auroraDriftB 19s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Interactive Background Star Ripple */
+@keyframes bgRippleExpand {
+  0% {
+    opacity: 0.68;
+    transform: translate3d(-50%, -50%, 0) scale(0.25) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(2.15) rotate(45deg);
+  }
+}
+
+.bg-ripple-star {
+  position: absolute;
+  pointer-events: none;
+  animation: bgRippleExpand 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Message Entrance */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, -12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.response-enter {
+  animation: riseIn 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Real Agent Thinking Shimmer */
+@keyframes thinkingPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.thinking-dot {
+  animation: thinkingPulse 1.2s ease-in-out infinite;
+}
+
+.thinking-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.thinking-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Scholarly Markdown Prose inside Real Agent Responses */
+.agent-prose {
+  max-width: 65ch;
+  font-size: 16px;
+  line-height: 1.85;
+  word-wrap: break-word;
+}
+
+.agent-prose > * + * {
+  margin-top: 0.85em;
+}
+
+.agent-prose h2,
+.agent-prose h3,
+.agent-prose h4 {
+  font-family: "Cairo", "Instrument Sans", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #0037B0;
+  margin-top: 1.3em;
+  margin-bottom: 0.4em;
+}
+
+html.dark .agent-prose h2,
+html.dark .agent-prose h3,
+html.dark .agent-prose h4 {
+  color: #B7C4FF;
+}
+
+.agent-prose p {
+  margin: 0;
+}
+
+.agent-prose strong {
+  font-weight: 700;
+}
+
+.agent-prose ul,
+.agent-prose ol {
+  padding-inline-start: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.agent-prose ul {
+  list-style-type: disc;
+}
+
+.agent-prose ol {
+  list-style-type: decimal;
+}
+
+.agent-prose blockquote {
+  padding: 0.85rem 1.1rem;
+  border-inline-start: 3px solid #004E47;
+  background-color: #EFF4FF;
+  border-radius: 10px;
+  color: #0B1C30;
+}
+
+html.dark .agent-prose blockquote {
+  border-inline-start-color: #6BD8CB;
+  background-color: #102034;
+  color: #D3E4FE;
+}
+
+.agent-prose hr {
+  border: 0;
+  border-top: 1px solid #C4C5D7;
+  margin: 1.1rem 0;
+}
+
+html.dark .agent-prose hr {
+  border-top-color: #434655;
+}
+
+.agent-prose a {
+  color: #006398;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.dark .agent-prose a {
+  color: #93CCFF;
+}
+
+.agent-prose code {
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  background-color: #E5EEFF;
+  font-size: 0.92em;
+}
+
+html.dark .agent-prose code {
+  background-color: #1B2B3F;
+}
+
+/* Custom Subtle Scrollbars */
+#history-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+#history-list::-webkit-scrollbar-thumb {
+  background-color: rgba(116, 118, 134, 0.35);
+  border-radius: 9999px;
+}
+
+/* Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb-a,
+  .aurora-orb-b,
+  .bg-ripple-star,
+  .response-enter,
+  .chat-dock-wrapper.is-animating-down,
+  .thinking-dot {
+    animation: none !important;
+  }
+
+  .scene3d-canvas,
+  #top-header {
+    transition-duration: 0.01ms !important;
+  }
+}
